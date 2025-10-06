@@ -3,13 +3,22 @@ import nodemailer from "nodemailer";
 import cors from "cors";
 
 const app = express();
-app.use(cors());
+
+// ✅ Allow frontend to access the API
+app.use(cors({
+  origin: ["http://localhost:5175", "https://your-production-site.com"], // add your Svelte site URL if deployed
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type"]
+}));
+
 app.use(express.json());
 
+// ✅ Root route
 app.get("/", (req, res) => {
   res.send("JK HRMIS Email API is running 🚀");
 });
 
+// ✅ Send email route
 app.post("/send-email", async (req, res) => {
   const { email, name, password } = req.body;
 
@@ -17,7 +26,7 @@ app.post("/send-email", async (req, res) => {
     service: "gmail",
     auth: {
       user: "johnreydomingo70@gmail.com", // replace with your email
-      pass: "harcefblzpypqmvl" // app password
+      pass: "harcefblzpypqmvl" // ⚠️ app password (move to environment variables soon!)
     }
   });
 
