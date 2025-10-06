@@ -4,12 +4,16 @@ import cors from "cors";
 
 const app = express();
 
-// ✅ Allow frontend to access the API
+// ✅ CORS setup (must come before routes)
 app.use(cors({
-  origin: ["http://localhost:5175", "https://your-production-site.com"], // add your Svelte site URL if deployed
-  methods: ["GET", "POST"],
-  allowedHeaders: ["Content-Type"]
+  origin: ["http://localhost:5175", "https://your-production-site.com"], // replace with your deployed frontend later
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+  credentials: true
 }));
+
+// ✅ Allow preflight requests
+app.options("*", cors());
 
 app.use(express.json());
 
@@ -25,8 +29,8 @@ app.post("/send-email", async (req, res) => {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
-      user: "johnreydomingo70@gmail.com", // replace with your email
-      pass: "harcefblzpypqmvl" // ⚠️ app password (move to environment variables soon!)
+      user: "johnreydomingo70@gmail.com", // ✅ use env variable later
+      pass: "harcefblzpypqmvl" // ⚠️ app password — don't hardcode in production
     }
   });
 
